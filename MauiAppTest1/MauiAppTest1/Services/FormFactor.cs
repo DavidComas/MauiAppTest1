@@ -6,12 +6,26 @@ namespace MauiAppTest1.Services
     {
         public string GetFormFactor()
         {
-            return DeviceInfo.Idiom.ToString();
+            try
+            {
+                return DeviceInfo.Idiom.ToString();
+            }
+            catch (Exception)
+            {
+                return "Unknown";
+            }
         }
 
         public string GetPlatform()
         {
-            return DeviceInfo.Platform.ToString() + " - " + DeviceInfo.VersionString;
+            try
+            {
+                return $"{DeviceInfo.Platform} - {DeviceInfo.VersionString}";
+            }
+            catch (Exception)
+            {
+                return "Unknown";
+            }
         }
     }
 }

@@ -16,17 +16,48 @@ namespace MauiAppTest1
                     fonts.AddFont("OpenSans-Regular.ttf", "OpenSansRegular");
                 });
 
-            // Add device-specific services used by the MauiAppTest1.Shared project
-            builder.Services.AddSingleton<IFormFactor, FormFactor>();
+            // Configure Services
+            ConfigureServices(builder.Services);
 
-            builder.Services.AddMauiBlazorWebView();
+            // Configure Blazor
+            ConfigureBlazor(builder.Services);
 
-#if DEBUG
-            builder.Services.AddBlazorWebViewDeveloperTools();
-            builder.Logging.AddDebug();
-#endif
+            // Configure Logging
+            ConfigureLogging(builder);
 
             return builder.Build();
+        }
+
+        private static void ConfigureServices(IServiceCollection services)
+        {
+            // Platform-specific services
+            services.AddSingleton<IFormFactor, FormFactor>();
+            
+            // Add HTTP client for API calls
+            services.AddHttpClient();
+            
+            // Add other business services here
+            // services.AddScoped<IDataService, DataService>();
+            // services.AddScoped<IAuthenticationService, AuthenticationService>();
+        }
+
+        private static void ConfigureBlazor(IServiceCollection services)
+        {
+            services.AddMauiBlazorWebView();
+
+#if DEBUG
+            services.AddBlazorWebViewDeveloperTools();
+#endif
+        }
+
+        private static void ConfigureLogging(MauiAppBuilder builder)
+        {
+#if DEBUG
+            builder.Logging.AddDebug();
+            builder.Logging.SetMinimumLevel(LogLevel.Debug);
+#else
+            builder.Logging.SetMinimumLevel(LogLevel.Information);
+#endif
         }
     }
 }
