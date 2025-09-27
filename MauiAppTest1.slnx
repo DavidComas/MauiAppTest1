@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="MauiAppTest1/MauiAppTest1.Shared/MauiAppTest1.Shared.csproj" />
+  <Project Path="MauiAppTest1/MauiAppTest1.Web/MauiAppTest1.Web.csproj" />
+  <Project Path="MauiAppTest1/MauiAppTest1/MauiAppTest1.csproj" />
+</Solution>
